@@ -163,6 +163,6 @@ Note: It's a best practice to take a backup of a config after making changes.
 ![alt-text](https://raw.githubusercontent.com/Gh0stSlayer/NTT-LAB/341a53a42262537356b1af1752224ef79de4d909/firewall%20gui3.png)
 
 
-#### Reboot the firewall.
+### Reboot the firewall.
 From the same admin menu in the upper right of the GUI, reboot the firewall.
 ![alt-text](https://raw.githubusercontent.com/Gh0stSlayer/NTT-LAB/341a53a42262537356b1af1752224ef79de4d909/firewall%20gui4.png)
