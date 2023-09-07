@@ -115,3 +115,54 @@ Ping remote destinations to test LAN, WAN, and DNS network connectivity.
 LAN access should work.
 WAN and DNS should fail.
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/gns3-ntt-lab-stage1-instructions-add-win10-2.png?raw=true)
+
+## Step 3 : Connect to the firewall GUI
+
+### Instructions:
+Connect to the GUI
+Open the web browser on the Win10 workstation and connect to the firewall GUI.
+```
+  http://10.128.0.1/
+```  
+![alt-text](https://raw.githubusercontent.com/Gh0stSlayer/NTT-LAB/341a53a42262537356b1af1752224ef79de4d909/firewall%20gui1.png)
+
+Login with the credentials you used when you logged into the firewall CLI.
+```
+  admin
+  Passw0rd!
+```
+Select “Later” on the FortiGate Setup prompt, and you will be directed to the Dashboard.
+![alt-text](https://raw.githubusercontent.com/Gh0stSlayer/NTT-LAB/341a53a42262537356b1af1752224ef79de4d909/firewall%20gui2.png)
+
+
+
+### Make system changes
+ - Set the hostname and timezone.
+ - Enable the NTP server service. This will allow LAN and DMZ devices to sync time with the firewall.
+ - Set idle logout to 60 minutes. By default the GUI will auto logout after 5 minutes of inactivity, for the lab environment you should increase this to 60 minutes to avoid having to constantly log back into the GUI.
+ - Enable auto file system check. This tells the firewall to run a system check during boot up. Enabling this prevents a nagging warning message that pops up during login after an unclean shutdown (powerloss/forced reboot/etc). Instead of sending a warning message, the firewall checks the system itself. In a production environment you might leave this disabled if you were concerned about peak performance for boot up.
+
+Go to System > Settings.
+Make the following changes:
+```
+  hostname = firewall
+  timezone = GMT -6:00 Central Time (US & Canada)
+  setup device as local NTP server = enabled
+      list on interfaces = port2, port4
+  idle timeout = 60
+  auto file system check = enabled
+```
+Apply the changes.
+
+### Backup the configuration
+Click admin in the upper right corner of the GUI to take a backup of the firewall configuration.
+Save the backup.
+This will save to the Downloads folder on Win10.
+
+Note: It's a best practice to take a backup of a config after making changes.
+![alt-text](https://raw.githubusercontent.com/Gh0stSlayer/NTT-LAB/341a53a42262537356b1af1752224ef79de4d909/firewall%20gui3.png)
+
+
+#### Reboot the firewall.
+From the same admin menu in the upper right of the GUI, reboot the firewall.
+![alt-text](https://raw.githubusercontent.com/Gh0stSlayer/NTT-LAB/341a53a42262537356b1af1752224ef79de4d909/firewall%20gui4.png)
