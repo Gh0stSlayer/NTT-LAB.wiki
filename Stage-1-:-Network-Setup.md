@@ -166,3 +166,268 @@ Note: It's a best practice to take a backup of a config after making changes.
 ### Reboot the firewall.
 From the same admin menu in the upper right of the GUI, reboot the firewall.
 ![alt-text](https://raw.githubusercontent.com/Gh0stSlayer/NTT-LAB/341a53a42262537356b1af1752224ef79de4d909/firewall%20gui4.png)
+
+### Step 4 : Complete the network setup
+
+#### Instructions:
+Refer to the [FortiNet Cookbook](https://docs.fortinet.com/document/fortigate/6.2.0/cookbook/954635/getting-started) for FortiGate firewall documentation.
+This is the last step in Stage1, and it's a long one.
+
+ - Connect to the GUI
+ - Backup the firewall Config
+ - Configure network interfaces
+   - port1 WAN
+   - port2 LAN
+   - port3 GUEST
+   - port4 DMZ
+ - Enable DNS
+ - Configure the firewall system DNS
+ - Configure Network DNS
+   -LAN DNS
+   - GUEST DNS
+   - DMZ DNS
+ - Create Service Objects
+   - LAN services
+   - DMZ services
+ - Configure firewall Rules
+   - LAN-to-WAN policy
+   - DMZ-to-WAN policy
+   - LAN-to-DMZ policy
+   - DMZ-to-LAN policy
+   - WAN-to-DMZ policy
+ - Backup the firewall Config
+### Connect to the GUI
+Open the web browser on the Win10 workstation and connect to the firewall GUI.
+```
+  http://10.128.0.1/
+```
+### Backup the firewall Config
+Backup the firewall config as described in the [Connect to the firewall GUI](http://ntt-wiki.dvg.local/doku.php?id=stage1-instructions-connect-to-fw-gui) instructions.
+Note: It's a best practice to take a backup of a config before making changes.
+
+### Configure network interfaces
+
+Per the clients request you need to configure:
+
+ - 10.128.0.0/24 as the LAN network
+ - 10.128.99.0/24 as the GUEST network
+ - 10.128.10.0/24 as the DMZ network
+This will provide each network with 254 available addresses: X.X.X.[1-254]
+The “dot 1 address” X.X.X.[1] will be the firewall's address for each interface.
+
+Edit the network interfaces under: Network > Interfaces
+
+#### port1 WAN
+```
+      edit port1
+          alias = WAN
+          role = WAN
+      #APPLY-THE-CHANGES
+```
+Note: Alias is a “friendly name” or a “vanity name”.
+Note: Role is a classification. Not all firewall vendors have this type of feature. On the FortiGate, changing the role affects the information available for editing on the interface screen.
+
+#### port2 LAN
+```
+      edit port2
+          alias = LAN
+          role = LAN
+          create address object matching subnet = enabled
+          administrative access = https, http, ping, ssh
+          dns server = same as interface IP
+          expand advanced
+              ntp server = local
+      #APPLY-THE-CHANGES
+```
+Note: An address object is like a variable that holds information. Instead of referring to an IP address, you can name the address and then refer to it by name. This isn't similar to DNS though, this object is only present on the firewall config. In this case, “create address object” tells the firewall to automatically create an object for the LAN subnet. The firewall will name this object “port2 address”. You will use this object later when you setup firewall policies.
+
+Note: Administrative access tells the firewall to listen for the selected services on this interface. For example, you are connected to the firewall over this interface using HTTP. If you disabled HTTP on this interface the firewall would stop responding when you reloaded the webpage, and you would lose access to the GUI. You would need to fix the config through the CLI to restore GUI access.
+
+Note: DNS server “same as interface IP” tells the firewall to use this interface's IP address as the DNS server IP address when it hands out DHCP addresses to clients on this network. This setting doesn't create the DNS server though, you will create the DNS server in a future step.
+
+Note: NTP server is the same as DNS server, but for NTP instead of DNS.
+
+#### port3 GUEST
+```
+      edit port3
+          alias = GUEST
+          role = LAN
+          ip/network mask = 10.128.99.1/24
+          create address object matching subnet = enabled
+          administrative access = ping, ssh
+          dhcp server = enabled
+          dns server = same as interface IP
+          expand advanced
+              ntp server = local
+      #APPLY-THE-CHANGES
+```
+Note: DHCP server tells the firewall to run a DHCP server on this interface.
+
+#### port4 DMZ
+```
+      edit port4
+          alias = DMZ
+          role = DMZ
+          ip/network mask = 10.128.10.1/24
+          create address object matching subnet = enabled
+          administrative access = ping
+      #APPLY-THE-CHANGES
+```
+#### Enable DNS
+For some firewall vendors you must enable a feature before the settings for that feature show up in the GUI.
+Enable DNS under: System > Feature Visibility
+```
+  dns database = enabled
+  #APPLY-THE-CHANGES
+```
+#### Configure the firewall system DNS
+Configure DNS settings under: Network > DNS
+```
+  dns servers = specify
+  primary dns server = 8.8.8.8
+  secondary dns server = 1.1.1.1
+  #APPLY-THE-CHANGES
+```
+Note: This tells the firewall to use this DNS servers for it's own DNS requests.
+Note: 8.8.8.8 (google) and 1.1.1.1 (cloudflare) are just [well-known public DNS servers](https://gist.github.com/mutin-sa/5dcbd35ee436eb629db7872581093bc5).
+
+#### Configure Network DNS
+In the “Configure network interfaces” section, you set the DNS server for each network, as that interface's IP.
+```
+dns server = same as interface IP
+```
+In this section, you will create the DNS server for each interface.
+
+Configure Network DNS settings under: Network > DNS Servers
+
+#### LAN DNS
+```
+  Create New
+  interface = LAN(port2)
+  mode = recursive
+  #APPLY-THE-CHANGES
+```
+#### GUEST DNS
+```
+  Create New
+  interface = GUEST(port3)
+  mode = recursive
+  #APPLY-THE-CHANGES
+```
+#### DMZ DNS
+```
+  Create New
+  interface = DMZ(port4)
+  mode = recursive
+  #APPLY-THE-CHANGES
+```
+Note:[Recursive vs Iterative DNS Server](https://www.youtube.com/watch?v=W3wXkHAv3qo&t=52s) primer.
+
+#### Create Service Objects
+Configure Service Objects under: Policy & Objects > Services
+
+Note: Address objects were covered in the “Configure network interfaces” section. A Service Object is the same as an address object, but it refers to a service instead. You will use these objects later when you setup firewall policies.
+#### LAN services
+```
+  Create New > Service Group
+  name = LAN-services-group
+  members = ALL_ICMP, NTP, RDP, SSH, Web Access, Windows AD
+```
+Note: These members are pre-built service objects, but you could create custom service objects as well. Service objects map to protocol+port for example HTTP is TCP+80. Most firewall vendors have a feature similar to this.
+
+#### DMZ services
+```
+  Create New > Service Group
+  name = DMZ-services-group
+  members = ALL_ICMP, FTP, RDP, SSH, Web Access
+```
+#### Configure firewall Rules
+Configure firewall rules under: Policy & Objects > IPv4 Policy
+
+Firewalls evaluate traffic by matching the information in the traffic to a firewall rule. The firewall evaluates the rules in numeric order, starting at the lowest number rule, continuing until a match is found, up to the highest numbered rule, or if no matching rule is found, the traffic will hit the default rule.
+
+Firewalls come in two flavors: [Default Allow-All](https://www.reddit.com/r/meraki/comments/4oiagk/mx_firewall_default_rule/) or [Default Deny-All](https://docs.netgate.com/pfsense/en/latest/firewall/best-practices.html#:~:text=A%20default%20deny%20strategy%20for,built%20into%20pfSense%C2%AE%20software.)
+
+For a default allow-all firewall, like Meraki, you create firewall rules to block specific traffic. All other traffic is allowed.
+For a default deny-all firewall, like the FortiGate, you create firewall rules to allow specific traffic. All other traffic is denied.
+Note: The default policies above are referring to outbound traffic. All vendors are default deny-all for inbound traffic.
+
+For the FortiGate, all traffic is blocked by default. You need to create firewall rules to allow the traffic required to meet the client's request.
+
+Refer to the [FortiNet Cookbook](https://docs.fortinet.com/document/fortigate/6.2.0/cookbook/705240/firewall-policy-parameters) for firewall policy parameters.
+
+#### LAN-to-WAN policy
+```
+  Create New
+  name = LAN-to-WAN
+  incoming interface = LAN
+  outgoing interface = WAN
+  source = port2 address
+  destination = all
+  service = all
+  NAT = enabled
+  #APPLY-THE-CHANGES
+```  
+Note: NAT is enabled for outbound traffic.
+
+#### DMZ-to-WAN policy
+```
+  Create New
+  name = DMZ-to-WAN
+  incoming interface = DMZ
+  outgoing interface = WAN
+  source = port4 address
+  destination = all
+  service = all
+  NAT = enabled
+  #APPLY-THE-CHANGES
+```
+Note: NAT is enabled for outbound traffic.
+
+#### LAN-to-DMZ policy
+```
+  Create New
+  name = LAN-to-DMZ
+  incoming interface = LAN
+  outgoing interface = DMZ
+  source = port2 address
+  destination = port4 address
+  service = DMZ-services-group
+  NAT = disabled
+  #APPLY-THE-CHANGES
+```
+Note: The service group that was created earlier. Instead of individually adding ALL_ICMP, NTP, RDP, SSH, Web Access, Windows AD, it's much easier to just add the service group; and the service group can be edited and updated without needing to make changes to the firewall rule.
+Note: NAT is disabled for local traffic.
+
+#### DMZ-to-LAN policy
+```
+  Create New
+  name = DMZ-to-LAN
+  incoming interface = DMZ
+  outgoing interface = LAN
+  source = port4 address
+  destination = port2 address
+  service = LAN-services-group
+  NAT = disabled
+  #APPLY-THE-CHANGES
+```
+Note: NAT is disabled for local traffic.
+
+#### WAN-to-DMZ policy
+```
+  Create New
+  name = WAN-to-DMZ
+  incoming interface = WAN
+  outgoing interface = DMZ
+  source = all
+  destination = port4 address
+  service = DMZ-services-group
+  NAT = disabled
+  #APPLY-THE-CHANGES
+```
+Note: NAT is disabled for inbound traffic.
+
+#### Backup the firewall Config
+
+Backup the firewall config as described in the [Connect to the firewall GUI](http://ntt-wiki.dvg.local/doku.php?id=stage1-instructions-connect-to-fw-gui) instructions.
+Note: It's a best practice to take a backup of a config after making changes.
