@@ -114,3 +114,4 @@ Ping remote destinations to test LAN, WAN, and DNS network connectivity.
 ```
 LAN access should work.
 WAN and DNS should fail.
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/gns3-ntt-lab-stage1-instructions-add-win10-2.png?raw=true)
