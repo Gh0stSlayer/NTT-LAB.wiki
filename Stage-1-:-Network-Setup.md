@@ -104,7 +104,7 @@ Verify the Win10 workstation has leased a DHCP address from the LAN network.
   gateway: 10.128.0.1
   DHCP server: 10.128.0.1
 ```
-
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/gns3-ntt-lab-stage1-instructions-add-win10-1.png?raw=true)
 ### Test network connectivity:
 Ping remote destinations to test LAN, WAN, and DNS network connectivity.
 ```
