@@ -11,7 +11,7 @@ Complete the network setup through the firewall GUI.
 ## Lab workspace:
 During this stage you will add a FortiNet firewall, two Ethernet switches, and a Win10 workstation to the lab workspace.
 
-# Step 1 : Network Setup
+## Step 1 : Network Setup
 ### Configure the LAN network
 
 ### Instructions:
@@ -79,3 +79,38 @@ Verify the configuration is correct:
 ```
   show sys dhcp server 1
 ```
+## Step 2 : Add a Win10 workstation
+
+### Instructions:
+Refer to the GNS3 Guide [Starting and Stopping devices in the lab workspace](http://ntt-wiki.dvg.local/doku.php?id=starting-and-stopping-devices-in-the-lab-workspace).
+Start the Win10 workstation in GNS3, and then double click it to connect through VNC.
+The first time you start Win10 it will take a minute or two to setup.
+Click-and-hold the background image and drag up to show the login prompt.
+
+### Login with the default credentials:
+Note: The username is already selected, you only need to enter the password.
+Note: Close the OneDrive popup. You can ignore it, or disable it.
+```
+  username: IEUser
+  password: Passw0rd!
+```
+### Check the network settings:
+Refer to the Microsoft guide [Change TCP/IP settings](https://support.microsoft.com/en-us/windows/change-tcp-ip-settings-bd0a07af-15f5-cd6a-363f-ca2b6f391ace#WindowsVersion=Windows_10) for Windows 10.
+Refer to the Microsoft guide [Troubleshoot problems on the DHCP client](https://docs.microsoft.com/en-us/windows-server/troubleshoot/troubleshoot-problems-on-dhcp-client).
+
+Verify the Win10 workstation has leased a DHCP address from the LAN network.
+```
+  valid IP range: 10.128.0.[100-199]/24
+  gateway: 10.128.0.1
+  DHCP server: 10.128.0.1
+```
+
+### Test network connectivity:
+Ping remote destinations to test LAN, WAN, and DNS network connectivity.
+```
+  LAN - 10.128.0.1
+  WAN - 8.8.8.8
+  DNS - google.com
+```
+LAN access should work.
+WAN and DNS should fail.
