@@ -31,8 +31,13 @@ A note from your senior engineer:
   ip address: 10.128.0.80
   subnet mask: 255.255.255.0
   default gateway: 10.128.0.1
-```  
+  
   DNS1: 10.128.0.10
   DNS2: 10.128.0.1
+```
+```
   NTP sync with: dc.widgets.localdomain
+```
+```
   After all of the above, join to the widgets domain.
+```
