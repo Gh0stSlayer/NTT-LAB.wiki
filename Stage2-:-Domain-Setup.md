@@ -155,3 +155,20 @@ Note: Login to Win10 with the default account: IEUser/Passw0rd!
 
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win10dom-5.png?raw=true)
 
+## Step 5 : Join Win10 to the widgets.localdomain domain
+
+#### Instructions:
+Refer to the Microsoft guide [Join a Computer to a Domain](https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/join-a-computer-to-a-domain).
+
+Join win10 to the domain with your domain admin account, and then login with your domain user account.
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/join-1.png?raw=true
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/join-2.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/join-3.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/join-4.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/join-5.png?raw=true)
+
