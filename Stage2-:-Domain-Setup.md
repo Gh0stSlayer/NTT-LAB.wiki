@@ -2,19 +2,19 @@ In Stage2 you will build Windows domain for the small business environment.
 The client has requested the domain name be: widgets.localdomain
 Your group will build the domain on Windows Server 2012r2.
 #### Stage Overview:
-1. Add new devices to the lab workspace, and link them up.
-2. Prepare a Win2012r2 server for the “Active Directory Domain Services” server role.
-3. Install the “Active Directory Domain Services” server role.
-4. Create new AD user accounts.
-5. Prepare Win10 to join the domain.
-6. Join Win10 to the widgets.localdomain domain.
-7. Set the desktop background on win10 with group policy from the dc.
+
+1. Prepare a Win2012r2 server for the “Active Directory Domain Services” server role.
+2. Install the “Active Directory Domain Services” server role.
+3. Create new AD user accounts.
+4. Prepare Win10 to join the domain.
+5. Join Win10 to the widgets.localdomain domain.
+6. Set the desktop background on win10 with group policy from the dc.
 #### Lab workspace:
 During this stage you will add a Win2012r2 server to the lab workspace.
 
 ## Step 1 : Prepare a Win2012r2 server
 
-#### Instructions:
+### Instructions:
 Refer to the GNS3 Guide [Starting and Stopping devices in the lab workspace](http://ntt-wiki.dvg.local/doku.php?id=starting-and-stopping-devices-in-the-lab-workspace).
 
 Start the Win2012r2 server in GNS3, and then double click it to connect through VNC.
@@ -84,7 +84,7 @@ After you click change, set the name to “dc” on the next screen, and then re
 
 ## Step 2 : Install Active Directory
 
-#### Instructions:
+### Instructions:
 
 Refer to the Microsoft guide [Building Your First Domain Controller on 2012 R2](https://social.technet.microsoft.com/wiki/contents/articles/22622.building-your-first-domain-controller-on-2012-r2.aspx).
 
@@ -96,7 +96,7 @@ A note from your senior engineer:
 
 ## Step 3 : Create new AD users
 
-#### Instructions:
+### Instructions:
 A note from your senior engineer:
 
 > Hey Team,
@@ -133,7 +133,7 @@ A note from your senior engineer:
 
 ## Step 4 : Prepare Win10 to join the domain
 
-#### Instructions:
+### Instructions:
 A note from your senior engineer:
 
 > Team,
@@ -157,7 +157,7 @@ Note: Login to Win10 with the default account: IEUser/Passw0rd!
 
 ## Step 5 : Join Win10 to the widgets.localdomain domain
 
-#### Instructions:
+### Instructions:
 Refer to the Microsoft guide [Join a Computer to a Domain](https://docs.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/join-a-computer-to-a-domain).
 
 Join win10 to the domain with your domain admin account, and then login with your domain user account.
@@ -174,7 +174,7 @@ Join win10 to the domain with your domain admin account, and then login with you
 
 ## Step 6 : Set the desktop background with GPO
 
-#### Instructions:
+### Instructions:
 
 Refer to the guide [Deploy Desktop Background Wallpaper using Group Policy](https://www.prajwaldesai.com/deploy-desktop-background-wallpaper-using-group-policy/).
 
@@ -184,7 +184,7 @@ A note from your senior engineer:
 >
 > –SE
 
-##### Edit the Default Domain Policy
+#### Edit the Default Domain Policy
 On the dc, login and open the Group Policy Management Console, edit the Default Domain Policy.
 
 Set the desktop image to:
@@ -198,7 +198,7 @@ Close the Group Policy Management Editor when you are done.
 
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/background-2.png?raw=true)
  
-##### Check the background on win10
+#### Check the background on win10
 Logout of win10, and then log back in. The background should be updated.
 Note: You can use gpupdate and gpresult to troubleshoot GPO issues.
 
