@@ -39,46 +39,68 @@ Use the “Send Crtl+Alt+Del” macro to login.
   username: administrator
   password: Passw0rd!
 ```
-![alt-text](
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_1.png?raw=true)
 
-Set a static IP address:
+##### Set a static IP address:
 Refer to the Microsoft guide [How to change the IP address of a network adapter](https://docs.microsoft.com/en-us/troubleshoot/windows-server/networking/change-ip-address-network-adapter).
+```
   ip address: 10.128.0.10
   subnet mask: 255.255.255.0
   default gateway: 10.128.0.1
   
   DNS1: 127.0.0.1
   DNS2: 10.128.0.1
-  
+```  
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_2.png?raw=true)
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_3.png?raw=true)
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_4.png?raw=true)
 
-Test network connectivity:
+##### Test network connectivity:
 Ping remote destinations to test LAN, WAN, and DNS network connectivity.
+```
   LAN - 10.128.0.1
   WAN - 8.8.8.8
   DNS - google.com
+```
 All 3 should work.
-Configure NTP:
+##### Configure NTP:
 Refer to the Microsoft guide [Windows Time service tools and settings](https://docs.microsoft.com/en-us/windows-server/networking/windows-time-service/windows-time-service-tools-and-settings).
 Set timezone and sync with the LAN interface IP on the firewall.
+```
   10.128.0.1
+```
 Note: At the end of the instructions when you click “Update now”, it will take several (3-5) attempts before it syncs successfully.
 
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_5.png?raw=true)
 
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_6.png?raw=true)
 
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_7.png?raw=true)
 
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_8.png?raw=true)
 
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_9.png?raw=true)
 
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_10.png?raw=true)
 
-Change the hostname:
+##### Change the hostname:
 Change the hostname to “dc”. This is short for domain controller.
 
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win_ser_1_11.png?raw=true)
 
 After you click change, set the name to “dc” on the next screen, and then reboot the server.
-Next Steps:
-Add new devices to the lab workspace, and link them up.
-Prepare a Win2012r2 server for the “Active Directory Domain Services” server role.
-Install the “Active Directory Domain Services” server role.
-Create new AD user accounts.
-Prepare Win10 to join the domain.
-Join Win10 to the widgets.localdomain domain.
-Set the desktop background on win10 with group policy from the dc.
+
+##### Next Steps:
+~~1. Add new devices to the lab workspace, and link them up.~~
+
+~~2. Prepare a Win2012r2 server for the “Active Directory Domain Services” server role.~~
+
+3. Install the “Active Directory Domain Services” server role.
+
+4. Create new AD user accounts.
+
+5. Prepare Win10 to join the domain.
+
+6. Join Win10 to the widgets.localdomain domain.
+
+7. Set the desktop background on win10 with group policy from the dc.
