@@ -12,7 +12,7 @@ Your group will build the domain on Windows Server 2012r2.
 #### Lab workspace:
 During this stage you will add a Win2012r2 server to the lab workspace.
 
-## Step 2 : Prepare a Win2012r2 server
+## Step 1 : Prepare a Win2012r2 server
 #### Stage Overview:
 ~~1. Add new devices to the lab workspace, and link them up.~~
 
@@ -90,7 +90,7 @@ Change the hostname to “dc”. This is short for domain controller.
 
 After you click change, set the name to “dc” on the next screen, and then reboot the server.
 
-#### Next Steps:
+### Next Steps:
 ~~1. Add new devices to the lab workspace, and link them up.~~
 
 ~~2. Prepare a Win2012r2 server for the “Active Directory Domain Services” server role.~~
@@ -104,3 +104,31 @@ After you click change, set the name to “dc” on the next screen, and then re
 6. Join Win10 to the widgets.localdomain domain.
 
 7. Set the desktop background on win10 with group policy from the dc.
+
+## Step 2 : Install Active Directory
+
+#### Stage Overview:
+
+~~1. Add new devices to the lab workspace, and link them up.~~
+
+~~2. Prepare a Win2012r2 server for the “Active Directory Domain Services” server role.~~
+
+3. Install the “Active Directory Domain Services” server role.
+
+4. Create new AD user accounts.
+
+5. Prepare Win10 to join the domain.
+
+6. Join Win10 to the widgets.localdomain domain.
+
+7. Login to Win10 with the domain user account.
+
+#### Instructions:
+
+Refer to the Microsoft guide [Building Your First Domain Controller on 2012 R2](https://social.technet.microsoft.com/wiki/contents/articles/22622.building-your-first-domain-controller-on-2012-r2.aspx).
+
+A note from your senior engineer:
+
+> Sorry team, I didn't have time to write up a custom guide to install the AD service. I've attached the official guide from Microsoft. I trust you can follow it. Just remember, you've already set the hostname, the static IP, DNS entries, and synced NTP. If sections of the guide touch on those topics, ignore those sections. Also remember, our client wants their domain to be named widgets.localdomain. Let me know when you've finished, and I'll come check your work. –SE
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/AD-1.png?raw=true)
