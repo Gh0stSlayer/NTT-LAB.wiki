@@ -1,13 +1,14 @@
-# Stage1 : Network Setup
-In Stage1 you will build out the network infrastructure for the small business environment.
+# Stage 1 : Network Setup
+In Stage 1 you will build out the network infrastructure for the small business environment.
 The client requested a LAN, Guest, and DMZ network.
 Your group will build these networks on a FortiNet firewall (a FortiGate).
 ## Stage Overview:
-Add new devices to the lab workspace, and link them up.
-Configure the LAN network on the firewall through the CLI over the console interface.
-Add a Win10 workstation to the LAN network.
-Connect to the firewall GUI from the Win10 workstation.
-Complete the network setup through the firewall GUI.
+
+1. Configure the LAN network on the firewall through the CLI over the console interface.
+2. Add a Win10 workstation to the LAN network.
+3. Connect to the firewall GUI from the Win10 workstation.
+4. Complete the network setup through the firewall GUI.
+
 ## Lab workspace:
 During this stage you will add a FortiNet firewall, two Ethernet switches, and a Win10 workstation to the lab workspace.
 
