@@ -200,6 +200,7 @@ Close the Group Policy Management Editor when you are done.
  
 #### Check the background on win10
 Logout of win10, and then log back in. The background should be updated.
+
 Note: You can use gpupdate and gpresult to troubleshoot GPO issues.
 
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/background-3.png?raw=true)
