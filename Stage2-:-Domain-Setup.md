@@ -130,3 +130,28 @@ A note from your senior engineer:
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-7.png?raw=true)
 
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-8.png?raw=true)
+
+## Step 4 : Prepare Win10 to join the domain
+
+#### Instructions:
+A note from your senior engineer:
+
+> Team,
+>
+> We need to join the Win10 workstation to the domain. Go ahead and get the workstation prepared first.
+>
+> Change the hostname to win10, then reboot.
+> Change the primary DNS server to the IP for the DC.
+> Set NTP to sync with dc.widgets.localdomain
+>
+> –SE
+Note: Login to Win10 with the default account: IEUser/Passw0rd!
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win10dom-1.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win10dom-2.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win10dom-4.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/win10dom-5.png?raw=true)
+
