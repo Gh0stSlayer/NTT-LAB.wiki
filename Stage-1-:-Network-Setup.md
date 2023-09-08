@@ -1,4 +1,3 @@
-# Stage 1 : Network Setup
 In Stage 1 you will build out the network infrastructure for the small business environment.
 The client requested a LAN, Guest, and DMZ network.
 Your group will build these networks on a FortiNet firewall (a FortiGate).
