@@ -56,3 +56,51 @@ A note from your senior engineer:
 > –SE
 
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/iis.png?raw=true)
+
+## Step 3 : Setup a test webpage on IIS
+
+### Instructions:
+
+A note from your senior engineer:
+
+> Go ahead and create a test webpage on IIS and make sure you can access it through the browser on the win10 workstation.
+>
+> –SE
+
+#### Create the HTML file
+
+Open notepad and add the following text:
+```
+  <html>
+  <head>
+  <title> IIS test validation website</title>
+  </head>
+  <body>
+  <p>test website validation completed</p>
+  </body>
+  </html>
+```
+Save the file to your documents folder:
+
+```
+  filename: test.html
+```
+
+Copy the file from your documents folder to:
+
+```
+  c:\inetpub\wwwroot\test.html
+```
+
+Test in the local browser on IIS.
+
+```
+  http://localhost/test.html
+```  
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/webiis-1.png?raw=true)
+
+Then test from the win10 workstation:
+
+  http://iis.widgets.localdomain/test.html
+  
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/webiis-2.png?raw=true)
