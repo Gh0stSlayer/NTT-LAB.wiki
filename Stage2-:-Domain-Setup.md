@@ -13,15 +13,7 @@ Your group will build the domain on Windows Server 2012r2.
 During this stage you will add a Win2012r2 server to the lab workspace.
 
 ## Step 1 : Prepare a Win2012r2 server
-#### Stage Overview:
-~~1. Add new devices to the lab workspace, and link them up.~~
 
-2. Prepare a Win2012r2 server for the “Active Directory Domain Services” server role.
-3. Install the “Active Directory Domain Services” server role.
-4. Create new AD user accounts.
-5. Prepare Win10 to join the domain.
-6. Join Win10 to the widgets.localdomain domain.
-7. Set the desktop background on win10 with group policy from the dc.
 #### Instructions:
 Refer to the GNS3 Guide [Starting and Stopping devices in the lab workspace](http://ntt-wiki.dvg.local/doku.php?id=starting-and-stopping-devices-in-the-lab-workspace).
 
@@ -106,22 +98,6 @@ After you click change, set the name to “dc” on the next screen, and then re
 7. Set the desktop background on win10 with group policy from the dc.
 
 ## Step 2 : Install Active Directory
-
-#### Stage Overview:
-
-~~1. Add new devices to the lab workspace, and link them up.~~
-
-~~2. Prepare a Win2012r2 server for the “Active Directory Domain Services” server role.~~
-
-3. Install the “Active Directory Domain Services” server role.
-
-4. Create new AD user accounts.
-
-5. Prepare Win10 to join the domain.
-
-6. Join Win10 to the widgets.localdomain domain.
-
-7. Login to Win10 with the domain user account.
 
 #### Instructions:
 
