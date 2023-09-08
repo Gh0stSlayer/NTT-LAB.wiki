@@ -162,7 +162,7 @@ Refer to the Microsoft guide [Join a Computer to a Domain](https://docs.microsof
 
 Join win10 to the domain with your domain admin account, and then login with your domain user account.
 
-![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/join-1.png?raw=true
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/join-1.png?raw=true)
 
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/join-2.png?raw=true)
 
