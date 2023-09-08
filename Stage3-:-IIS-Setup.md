@@ -41,3 +41,18 @@ A note from your senior engineer:
 ```
   After all of the above, join to the widgets domain.
 ```
+
+## Step 2 : Install the IIS role
+
+### Instructions:
+Refer to the Microsoft guide [Install IIS 8.5 for the first time in the Server Manager](https://docs.microsoft.com/en-us/iis/install/installing-iis-85/installing-iis-85-on-windows-server-2012-r2#install-iis-85-for-the-first-time-in-the-server-manager).
+
+A note from your senior engineer:
+
+> The IIS setup guide is pretty straight forward, so you shouldn't have any trouble with the setup, but you may have some trouble verifying the site is working. Internet Explorer, particularly on server, tried very hard to prevent you from doing things you want to do. Like for example, blocking access to a webserver you just built.
+>
+> After you've setup IIS, open Internet Explorer and add http://localhost/ to the Trusted Sites list. You should be able to verify the site is working after that.
+>
+> –SE
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/iis.png?raw=true)
