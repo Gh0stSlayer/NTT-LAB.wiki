@@ -93,3 +93,40 @@ A note from your senior engineer:
 > Sorry team, I didn't have time to write up a custom guide to install the AD service. I've attached the official guide from Microsoft. I trust you can follow it. Just remember, you've already set the hostname, the static IP, DNS entries, and synced NTP. If sections of the guide touch on those topics, ignore those sections. Also remember, our client wants their domain to be named widgets.localdomain. Let me know when you've finished, and I'll come check your work. –SE
 
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/AD-1.png?raw=true)
+
+## Step 3 : Create new AD users
+
+#### Instructions:
+A note from your senior engineer:
+
+> Hey Team,
+>
+> We'll need to manage this environment in the future, so go ahead and create a domain user account and a domain admin account for each member of your team (including me, set my password to Passw0rd!). In a Windows Domain environment policies are applied based on user information, so it's important that we have a regular user account to troubleshoot user issues.
+>
+> Use this format for the accounts:
+>
+> example user: Ashley Williams
+> user account: u-awilliams
+> admin account: a-awilliams
+>
+> Once you've created the accounts, add the admin accounts to the “domain admins” security group.
+>
+> Login with your accounts and make sure they work, and let me know when you are ready for me to login with my accounts.
+>
+> –SE
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-1.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-2.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-3.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-4.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-5.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-6.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-7.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/ADuser-8.png?raw=true)
