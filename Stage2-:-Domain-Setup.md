@@ -172,3 +172,34 @@ Join win10 to the domain with your domain admin account, and then login with you
 
 ![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/join-5.png?raw=true)
 
+## Step 6 : Set the desktop background with GPO
+
+#### Instructions:
+
+Refer to the guide [Deploy Desktop Background Wallpaper using Group Policy](https://www.prajwaldesai.com/deploy-desktop-background-wallpaper-using-group-policy/).
+
+A note from your senior engineer:
+
+> Lets set a background for domain user accounts.
+>
+> –SE
+
+##### Edit the Default Domain Policy
+On the dc, login and open the Group Policy Management Console, edit the Default Domain Policy.
+
+Set the desktop image to:
+
+```
+  c:\windows\web\wallpaper\windows\img0.jpg
+```
+Close the Group Policy Management Editor when you are done.
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/background-1.png?raw=true)
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/background-2.png?raw=true)
+ 
+##### Check the background on win10
+Logout of win10, and then log back in. The background should be updated.
+Note: You can use gpupdate and gpresult to troubleshoot GPO issues.
+
+![alt-text](https://github.com/Gh0stSlayer/NTT-LAB/blob/main/background-3.png?raw=true)
