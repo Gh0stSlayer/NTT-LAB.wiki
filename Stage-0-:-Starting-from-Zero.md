@@ -1,9 +1,3 @@
-# Stage 0 : Starting from Zero
-
-Stage0 is informational-only, there are no lab instructions to follow.
-
-During this stage you should get aquatinted with the lab workspace and your lab group.
-
 ## Lab workspace:
 
 The NTT-LAB starts with two objects in the lab workspace: the WAN-CLOUD and WAN-SWITCH.
