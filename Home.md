@@ -1,4 +1,4 @@
-Welcome to the NTT-LAB wiki!
+Welcome to the NTT-LAB wiki! WIP
 
 A project creating a small office/ home office (SOHO) network
 
